@@ -1,12 +1,12 @@
 using BaseLib.Extensions;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
+using Sin.SinCode.Api.Interfaces;
 using Sin.SinCode.Api.Relics;
 using Sin.SinCode.Powers;
 using STS2RitsuLib.Interop.AutoRegistration;
@@ -14,7 +14,7 @@ using STS2RitsuLib.Interop.AutoRegistration;
 namespace Sin.SinCode.Relics;
 
 [RegisterCharacterStarterRelic(typeof(Characters.Sin))]
-public class ThiefHeart : SinRelic
+public class ThiefHeart : SinRelic, IAfterTransform
 {
     public override RelicRarity Rarity => RelicRarity.Starter;
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<Theft>(1)];
@@ -50,13 +50,9 @@ public class ThiefHeart : SinRelic
         );
     }
 
-    public override async Task AfterCardChangedPiles(
-        CardModel card,
-        PileType oldPileType,
-        AbstractModel? clonedBy
-    )
+    public async Task AfterTransform(CardModel original, CardModel transformed)
     {
-        if (clonedBy != null)
+        if (transformed.Owner != Owner)
         {
             return;
         }
