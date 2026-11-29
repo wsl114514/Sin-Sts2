@@ -17,4 +17,4 @@ jobs:
             - name: Publish STS2 Mod
               uses: iouter/iouter_actions/sts2/publish@master
               with:
-                  project-name: ${{ github.event.repository.name }}
+                  project-name: Sin
