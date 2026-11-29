@@ -9,4 +9,4 @@ jobs:
       - name: Release STS2 Mod
         uses: iouter/iouter_actions/sts2/release@master
         with:
-          project-name: ${{ github.event.repository.name }}
+          project-name: Sin
