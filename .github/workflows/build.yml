@@ -12,4 +12,4 @@ jobs:
       - name: Build STS2 Mod
         uses: iouter/iouter_actions/sts2/build@master
         with:
-          project-name: ${{ github.event.repository.name }}
+          project-name: Sin
