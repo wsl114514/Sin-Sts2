@@ -18,7 +18,7 @@ public class Adapt() : SinCard(1, CardType.Skill, CardRarity.Uncommon, TargetTyp
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        var power = RunState!.Rng.CombatOrbGeneration.NextItem(
+        var power = Owner.RunState.Rng.CombatOrbGeneration.NextItem(
             ModelDb.AllPowers.Where(p => p.Type == PowerType.Buff).ToList()
         );
         if (power != null)

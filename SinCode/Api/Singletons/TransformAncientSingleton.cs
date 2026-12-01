@@ -22,7 +22,7 @@ public class TransformAncientSingleton() : HookedSingletonModel(hookType: HookTy
         var upgradeAmount = card.CurrentUpgradeLevel;
         var energy = card.EnergyCost.GetResolved();
 
-        var rng = CurrentCombatState!.RunState.Rng.CombatCardSelection;
+        var rng = card.Owner.RunState.Rng.CombatCardSelection;
         var result = CardFactory.CreateRandomCardForTransform(
             card,
             ModelDb.AllCards.Where(cardModel =>

@@ -22,7 +22,7 @@ public class TransformSingleton() : HookedSingletonModel(hookType: HookType.Comb
 
         var upgradeAmount = card.CurrentUpgradeLevel;
 
-        var rng = CurrentCombatState!.RunState.Rng.CombatCardSelection;
+        var rng = card.Owner.RunState.Rng.CombatCardSelection;
 
         var result = card.Type is CardType.Curse or CardType.Status
             ? CardFactory.CreateRandomCardForTransform(
