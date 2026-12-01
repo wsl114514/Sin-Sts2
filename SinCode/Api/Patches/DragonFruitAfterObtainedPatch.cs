@@ -1,4 +1,5 @@
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Relics;
@@ -11,23 +12,26 @@ public class DragonFruitAfterObtainedPatch : IPatchMethod
     public static string PatchId => "dragon_fruit";
     public static string Description => "remove dragon fruit and give another relic";
 
-    public static ModPatchTarget[] GetTargets() =>
-        [new(typeof(DragonFruit), nameof(DragonFruit.AfterObtained))];
+    public static ModPatchTarget[] GetTargets() => [new(typeof(RelicCmd), nameof(RelicCmd.Obtain))];
 
-    static void Postfix(DragonFruit __instance)
+    static void Prefix(ref RelicModel relic, Player player)
     {
-        if (__instance.Owner.Character is not Characters.Sin)
+        if (relic is not DragonFruit || player.Character is not Characters.Sin)
         {
             return;
         }
-        var rng = __instance.Owner.RunState.Rng.CombatOrbGeneration;
-        var relic = rng.NextItem(
-            ModelDb.AllRelics.Where(r => r.Rarity == RelicRarity.Shop && r is not DragonFruit)
+        var rng = player.RunState.Rng.CombatOrbGeneration;
+        var relicTarget = rng.NextItem(
+            ModelDb.AllRelics.Where(r =>
+                r.Rarity == RelicRarity.Shop
+                && r is not DragonFruit
+                && player.UnlockState.Relics.Contains(r)
+            )
         );
-        if (relic == null)
+        if (relicTarget == null)
         {
             return;
         }
-        _ = RelicCmd.Replace(__instance, relic);
+        relic = relicTarget.ToMutable();
     }
 }
