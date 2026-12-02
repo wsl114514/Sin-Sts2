@@ -16,7 +16,7 @@ public class Burst() : SinCard(1, CardType.Skill, CardRarity.Rare, TargetType.Se
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await PlayerCmd.GainEnergy(DynamicVars.Energy.BaseValue, Owner);
-        EnergyCost.SetThisTurn(EnergyCost.GetResolved() + DynamicVars[CostIncrease].IntValue);
+        EnergyCost.AddThisTurn(DynamicVars[CostIncrease].IntValue);
     }
 
     protected override void OnUpgrade()
