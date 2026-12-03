@@ -4,6 +4,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
+using Sin.SinCode.Api;
 using Sin.SinCode.Api.Cards;
 
 namespace Sin.SinCode.Cards.Commons;
@@ -41,7 +42,7 @@ public class StealingStrike() : SinCard(1, CardType.Attack, CardRarity.Common, T
         }
         else if (hasStrength && hasDexterity)
         {
-            var random = Owner.RunState.Rng.CombatOrbGeneration.NextBool();
+            var random = Owner.CombatGambling().NextBool();
             if (random)
             {
                 await CommonActions.ApplySelf<StrengthPower>(

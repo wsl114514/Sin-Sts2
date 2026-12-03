@@ -20,7 +20,7 @@ public class DragonFruitAfterObtainedPatch : IPatchMethod
         {
             return;
         }
-        var rng = player.RunState.Rng.CombatOrbGeneration;
+        var rng = player.CombatRelicGeneration();
         var relicTarget = rng.NextItem(
             ModelDb.AllRelics.Where(r =>
                 r.Rarity == RelicRarity.Shop

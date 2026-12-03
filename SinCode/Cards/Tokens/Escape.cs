@@ -3,13 +3,16 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models.CardPools;
 using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.ValueProps;
 using Sin.SinCode.Api.Cards;
+using STS2RitsuLib.Interop.AutoRegistration;
 
 namespace Sin.SinCode.Cards.Tokens;
 
-public class Escape() : SinCard(0, CardType.Skill, CardRarity.Token, TargetType.Self)
+[RegisterCard(typeof(TokenCardPool))]
+public class Escape() : SinBaseCard(0, CardType.Skill, CardRarity.Token, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(8, ValueProp.Move)];
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];

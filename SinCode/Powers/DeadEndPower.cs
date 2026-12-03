@@ -1,6 +1,7 @@
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
-using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 using Sin.SinCode.Api.Powers;
 
@@ -11,5 +12,21 @@ public class DeadEndPower : SinPower
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("BonusPercent", 25)];
+    public override decimal ModifyDamageMultiplicative(
+        Creature? target,
+        decimal amount,
+        ValueProp props,
+        Creature? dealer,
+        CardModel? cardSource,
+        CardPlay? cardPlay
+    )
+    {
+        return
+            props.IsPoweredAttack()
+            && dealer == Owner
+            && cardSource != null
+            && cardSource.Keywords.Contains(CardKeyword.Exhaust)
+            ? 1 + (decimal)Amount / 100
+            : 1;
+    }
 }

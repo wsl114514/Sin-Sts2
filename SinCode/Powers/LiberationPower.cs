@@ -29,7 +29,7 @@ public class LiberationPower : SinPower, ISecondaryResourceHookListener
         {
             return;
         }
-
+        GetInternalData<Data>().Cards.Remove(card);
         var result = await CardCmd.TransformToRandom(
             card,
             card.Owner.RunState.Rng.CombatCardGeneration
@@ -87,6 +87,6 @@ public class LiberationPower : SinPower, ISecondaryResourceHookListener
 
     private class Data
     {
-        public IEnumerable<CardModel> Cards = [];
+        public List<CardModel> Cards = [];
     }
 }

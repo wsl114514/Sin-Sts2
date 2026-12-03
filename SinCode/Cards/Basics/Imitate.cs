@@ -41,7 +41,7 @@ public class Imitate() : SinCard(0, CardType.Skill, CardRarity.Basic, TargetType
         }
         else if (hasStrength && hasDexterity)
         {
-            var random = Owner.RunState.Rng.CombatOrbGeneration.NextBool();
+            var random = Owner.CombatGambling().NextBool();
             if (random)
             {
                 await CommonActions.ApplySelf<StrengthPower>(

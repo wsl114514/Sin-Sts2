@@ -35,7 +35,7 @@ public class EverChangingPower : SinPower, IHasSecondAmount
         {
             return;
         }
-        var rng = player.RunState.Rng.CombatOrbGeneration;
+        var rng = player.CombatPowerSelection();
         var playerPowers = Owner
             .Powers.Where(p =>
                 p.Type == PowerType.Buff && p is not Theft && p is not EverChangingPower

@@ -41,8 +41,7 @@ public class UnknownOriginPower : SinPower
             return;
         }
 
-        PileType[] piles = [PileType.Draw, PileType.Discard];
-        var cards = piles.SelectMany(p => p.GetPile(player).Cards).Where(c => c is UnknownOrigin);
+        var cards = player.PlayerCombatState!.AllCards.Where(c => c is UnknownOrigin);
         foreach (var card in cards)
         {
             card.EnergyCost.AddThisCombat(1);

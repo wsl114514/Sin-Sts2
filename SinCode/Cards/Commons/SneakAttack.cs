@@ -21,7 +21,7 @@ public class SneakAttack() : SinCard(0, CardType.Attack, CardRarity.Common, Targ
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        var rng = Owner.RunState.Rng.CombatOrbGeneration;
+        var rng = Owner.CombatDamage();
         var damage = rng.NextInt(
             DynamicVars[MinDamage].IntValue,
             DynamicVars[MaxDamage].IntValue + 1

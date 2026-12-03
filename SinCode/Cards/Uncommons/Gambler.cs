@@ -2,6 +2,7 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using Sin.SinCode.Api;
 using Sin.SinCode.Api.Cards;
 using Sin.SinCode.Cards.Tokens;
 using Sin.SinCode.Powers;
@@ -18,7 +19,7 @@ public class Gambler() : SinCard(1, CardType.Skill, CardRarity.Uncommon, TargetT
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        var rng = RunState!.Rng.CombatOrbGeneration;
+        var rng = Owner.CombatGambling();
         var success = rng.NextInt(100) < DynamicVars[GoldChance].IntValue;
         if (success)
         {

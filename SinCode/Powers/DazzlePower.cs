@@ -20,7 +20,7 @@ public class DazzlePower : SinPower
         {
             return;
         }
-        var rng = cardSource.Owner.RunState.Rng.CombatOrbGeneration;
+        var rng = cardSource.Owner.CombatPowerGeneration();
         var allPowers = ModelDb.AllPowers.Where(p => p.Type == PowerType.Buff).ToList();
         var addPowers = allPowers.TakeRandomUpTo(rng, Amount);
         foreach (var power in addPowers)

@@ -18,7 +18,7 @@ public class ComboKnifePower : SinPower
 
     protected override object? InitInternalData() => new Data();
 
-    public override int DisplayAmount => (int)(HpQuota - GetInternalData<Data>().damageReceived);
+    public override int DisplayAmount => (int)(HpQuota - GetInternalData<Data>().DamageReceived);
 
     private decimal HpQuota => (decimal)Owner.MaxHp / 10;
 
@@ -34,11 +34,11 @@ public class ComboKnifePower : SinPower
         if (target != Owner || result.WasFullyBlocked)
             return;
         var internalData = GetInternalData<Data>();
-        internalData.damageReceived += result.UnblockedDamage;
+        internalData.DamageReceived += result.UnblockedDamage;
         InvokeDisplayAmountChanged();
-        while (internalData.damageReceived >= HpQuota)
+        while (internalData.DamageReceived >= HpQuota)
         {
-            internalData.damageReceived -= HpQuota;
+            internalData.DamageReceived -= HpQuota;
             InvokeDisplayAmountChanged();
             var players = CombatState.Players.Where(p => p.Creature.IsAlive).ToList();
             foreach (
@@ -52,6 +52,6 @@ public class ComboKnifePower : SinPower
 
     private class Data
     {
-        public decimal damageReceived;
+        public decimal DamageReceived;
     }
 }

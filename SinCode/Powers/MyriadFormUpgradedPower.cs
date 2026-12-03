@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using Sin.SinCode.Api;
 using Sin.SinCode.Api.Powers;
+using STS2RitsuLib.Cards.FreePlay;
 
 namespace Sin.SinCode.Powers;
 
@@ -37,7 +38,9 @@ public class MyriadFormUpgradedPower : SinPower
         foreach (var card in cards)
         {
             CombatState.AddCard(card, player);
-            card.SetToFreeThisTurn();
+            card.SetToFreeForRestOfTurn();
+            card.EnergyCost.SetUntilPlayed(0);
+            FreePlayBindingRegistry.MarkCardFreeNextPlay(card);
         }
 
         await CardPileCmd.Add(cards, PileType.Hand);
