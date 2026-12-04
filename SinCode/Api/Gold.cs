@@ -26,8 +26,8 @@ public class Gold
                 persistencePolicy: SecondaryResourcePersistencePolicy.Run,
                 locTable: "static_hover_tips",
                 titleKey: "MONEY_POUCH.title",
-                descriptionKey: "MONEY_POUCH.description"
-            // smallIconPath: "res://Sin/wait_for",
+                descriptionKey: "MONEY_POUCH.description",
+                smallIconPath: "res://Sin/images/secondary_resources/gold.png"
             // largeIconPath: "res://Sin/wait_for"
             )
         );
