@@ -14,6 +14,7 @@ using STS2RitsuLib.Interop.AutoRegistration;
 namespace Sin.SinCode.Relics;
 
 [RegisterCharacterStarterRelic(typeof(Characters.Sin))]
+[RegisterTouchOfOrobasRefinement(typeof(ThiefKing))]
 public class ThiefHeart : SinRelic, IAfterTransform
 {
     public override RelicRarity Rarity => RelicRarity.Starter;

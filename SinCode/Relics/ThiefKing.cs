@@ -1,15 +1,66 @@
+using BaseLib.Extensions;
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.Entities.Relics;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models.Powers;
-using MegaCrit.Sts2.Core.ValueProps;
+using MegaCrit.Sts2.Core.Models;
+using Sin.SinCode.Api.Interfaces;
 using Sin.SinCode.Api.Relics;
 using Sin.SinCode.Powers;
 
 namespace Sin.SinCode.Relics;
 
-public class ThiefKing : SinRelic
+public class ThiefKing : SinRelic, IAfterTransform
 {
     public override RelicRarity Rarity => RelicRarity.Ancient;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<Theft>(2)];
+
+    public override async Task AfterPowerAmountChanged(
+        PlayerChoiceContext choiceContext,
+        PowerModel power,
+        decimal amount,
+        Creature? applier,
+        CardModel? cardSource
+    )
+    {
+        if (power.Owner != Owner.Creature)
+        {
+            return;
+        }
+
+        if (power.Type != PowerType.Buff)
+        {
+            return;
+        }
+
+        if (amount < 0)
+        {
+            return;
+        }
+        await PowerCmd.Apply<Theft>(
+            choiceContext,
+            Owner.Creature,
+            DynamicVars.Power<Theft>().BaseValue,
+            Owner.Creature,
+            null
+        );
+    }
+
+    public async Task AfterTransform(CardModel original, CardModel transformed)
+    {
+        if (transformed.Owner != Owner)
+        {
+            return;
+        }
+        await PowerCmd.Apply<Theft>(
+            new ThrowingPlayerChoiceContext(),
+            Owner.Creature,
+            DynamicVars.Power<Theft>().BaseValue,
+            Owner.Creature,
+            null
+        );
+    }
 }
