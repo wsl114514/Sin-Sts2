@@ -4,11 +4,13 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models.Powers;
 using Sin.SinCode.Api;
 using Sin.SinCode.Api.Cards;
+using Sin.SinCode.Cards.Ancients;
 using STS2RitsuLib.Interop.AutoRegistration;
 
 namespace Sin.SinCode.Cards.Basics;
 
 [RegisterCharacterStarterCard(typeof(Characters.Sin), Order = 2)]
+[RegisterArchaicToothTranscendence(typeof(ThousandFaces))]
 public class Imitate() : SinCard(0, CardType.Skill, CardRarity.Basic, TargetType.AnyEnemy)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [SinKeywords.Transform];

@@ -21,7 +21,14 @@ public class Theft : SinPower
             return;
         }
 
-        await PlayerCmd.GainGold(Amount, player);
+        var amount = Amount;
+        var cashOut = Owner.GetPower<CashOutPower>();
+        if (cashOut != null)
+        {
+            amount *= cashOut.Amount + 1;
+        }
+
+        await PlayerCmd.GainGold(amount, player);
         await PowerCmd.Remove(this);
     }
 }

@@ -26,7 +26,9 @@ public class MyriadFormPower : SinPower
 
         var allCards = ModelDb
             .AllCharacterCardPools.Where(c => c.GetType() != player.Character.CardPool.GetType())
-            .SelectMany(c => c.AllCards)
+            .SelectMany(p =>
+                p.GetUnlockedCards(player.UnlockState, player.RunState.CardMultiplayerConstraint)
+            )
             .ToList();
 
         var cards = allCards

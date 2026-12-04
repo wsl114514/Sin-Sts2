@@ -1,6 +1,7 @@
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using Sin.SinCode.Api;
 using Sin.SinCode.Api.Cards;
@@ -16,6 +17,8 @@ public class Gambler() : SinCard(1, CardType.Skill, CardRarity.Uncommon, TargetT
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new IntVar(GoldChance, 50), new IntVar("GoldMultiplier", 10)];
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
+        [HoverTipFactory.FromPower<Theft>()];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
