@@ -1,3 +1,4 @@
+using BaseLib.Extensions;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -22,6 +23,6 @@ public class LightLoad() : SinCard(1, CardType.Power, CardRarity.Uncommon, Targe
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Energy.UpgradeValueBy(1);
+        DynamicVars.Power<LightLoadPower>().UpgradeValueBy(1);
     }
 }
