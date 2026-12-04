@@ -41,5 +41,6 @@ public class TransformSingleton() : HookedSingletonModel(hookType: HookType.Comb
         }
 
         await CardCmd.Transform(card, result);
+        await CardPileCmd.Add(result, PileType.Discard);
     }
 }

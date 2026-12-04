@@ -4,7 +4,6 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models.Powers;
 using Sin.SinCode.Api.Powers;
 
 namespace Sin.SinCode.Powers;
@@ -19,7 +18,11 @@ public class FullPreparationPower : SinPower, IHasSecondAmount
     public int PowerAmount
     {
         get => DynamicVars[PowerCount].IntValue;
-        set => DynamicVars[PowerCount].BaseValue = value;
+        set
+        {
+            DynamicVars[PowerCount].BaseValue = value;
+            InvokeDisplayAmountChanged();
+        }
     }
 
     public override async Task AfterPlayerTurnStart(
@@ -33,10 +36,10 @@ public class FullPreparationPower : SinPower, IHasSecondAmount
         }
 
         await PlayerCmd.GainEnergy(PowerAmount, player);
-        await PowerCmd.Apply<TemporaryStrengthPower>(
+        await PowerCmd.Apply<FullPreparationStrengthPower>(
             choiceContext,
             Owner,
-            PowerAmount,
+            Amount,
             Owner,
             null
         );

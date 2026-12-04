@@ -21,7 +21,11 @@ public class EverChangingPower : SinPower, IHasSecondAmount
     public int Lose
     {
         get => DynamicVars[LoseAmount].IntValue;
-        set => DynamicVars[LoseAmount].BaseValue = value;
+        set
+        {
+            DynamicVars[LoseAmount].BaseValue = value;
+            InvokeDisplayAmountChanged();
+        }
     }
 
     public string GetSecondAmount() => $"{Lose}";

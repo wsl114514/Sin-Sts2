@@ -19,7 +19,11 @@ public class LightLoadPower : SinPower, IHasSecondAmount
     public int Lose
     {
         get => DynamicVars[BlockLoss].IntValue;
-        set => DynamicVars[BlockLoss].BaseValue = value;
+        set
+        {
+            DynamicVars[BlockLoss].BaseValue = value;
+            InvokeDisplayAmountChanged();
+        }
     }
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [new(BlockLoss, 0)];

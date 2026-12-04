@@ -41,5 +41,6 @@ public class TransformAncientSingleton() : HookedSingletonModel(hookType: HookTy
         result.EnergyCost.SetThisCombat(energy);
 
         await CardCmd.Transform(card, result);
+        await CardPileCmd.Add(result, PileType.Discard);
     }
 }

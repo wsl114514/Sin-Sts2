@@ -38,6 +38,11 @@ public class ThiefHeart : SinRelic, IAfterTransform
             return;
         }
 
+        if (power is Theft)
+        {
+            return;
+        }
+
         if (amount < 0)
         {
             return;

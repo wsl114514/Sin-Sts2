@@ -21,7 +21,11 @@ public class StealPower : SinPower, IHasSecondAmount
     public int Select
     {
         get => DynamicVars[SelectCount].IntValue;
-        set => DynamicVars[SelectCount].BaseValue = value;
+        set
+        {
+            DynamicVars[SelectCount].BaseValue = value;
+            InvokeDisplayAmountChanged();
+        }
     }
 
     public string GetSecondAmount() => $"{Select}";
