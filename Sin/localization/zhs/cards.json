@@ -163,7 +163,7 @@
   "SIN_CARD_MYRIAD_FORM.title": "万相形态",
   "SIN_CARD_ODD_STONE.description": "击败{Elites}个精英后，遗物[gold]奇怪的石头[/gold]将变成遗物[gold]无暇宝石[/gold]。",
   "SIN_CARD_ODD_STONE.title": "奇怪的石头",
-  "SIN_CARD_PAINFUL_HASTE.description": "造成{CalculatedDamage:diff()}点伤害。\n本场战斗每消耗过1张牌，就额外造成1次伤害。",
+  "SIN_CARD_PAINFUL_HASTE.description": "造成{Damage:diff()}点伤害。\n本场战斗每消耗过1张牌，就额外造成1次伤害。",
   "SIN_CARD_PAINFUL_HASTE.title": "痛心急手",
   "SIN_CARD_PANIC_COMBO.description": "对所有敌人造成{Damage:diff()}点伤害。\n打出[gold]消耗牌堆[/gold]所有的攻击牌与技能牌。",
   "SIN_CARD_PANIC_COMBO.title": "慌乱连击",

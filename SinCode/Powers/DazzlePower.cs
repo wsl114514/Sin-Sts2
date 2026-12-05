@@ -25,7 +25,7 @@ public class DazzlePower : SinPower
         var addPowers = allPowers.TakeRandomUpTo(rng, Amount);
         foreach (var power in addPowers)
         {
-            await PowerCmd.Apply(choiceContext, power, Owner, 1, Owner, null);
+            await PowerCmd.Apply(choiceContext, power.ToMutable(), Owner, 1, Owner, null);
         }
     }
 }

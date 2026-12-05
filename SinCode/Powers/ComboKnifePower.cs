@@ -45,7 +45,7 @@ public class ComboKnifePower : SinPower
                 var card in players.Select(player => CombatState.CreateCard<ComboKnife>(player))
             )
             {
-                await CardPileCmd.Add(card, PileType.Hand);
+                await CardPileCmd.Add(card, PileType.Discard);
             }
         }
     }

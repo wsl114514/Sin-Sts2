@@ -23,7 +23,14 @@ public class Adapt() : SinCard(1, CardType.Skill, CardRarity.Uncommon, TargetTyp
             .CombatPowerGeneration()
             .NextItem(ModelDb.AllPowers.Where(p => p.Type == PowerType.Buff).ToList());
         if (power != null)
-            await PowerCmd.Apply(choiceContext, power, Owner.Creature, 1, Owner.Creature, this);
+            await PowerCmd.Apply(
+                choiceContext,
+                power.ToMutable(),
+                Owner.Creature,
+                1,
+                Owner.Creature,
+                this
+            );
         await CommonActions.Apply<DrawCardsNextTurnPower>(choiceContext, this, cardPlay);
     }
 

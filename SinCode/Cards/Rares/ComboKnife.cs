@@ -13,6 +13,9 @@ public class ComboKnife() : SinCard(0, CardType.Attack, CardRarity.Rare, TargetT
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DamageVar(5, ValueProp.Move), new CardsVar(1), new PowerVar<ComboKnifePower>(1)];
 
+    public override CardMultiplayerConstraint MultiplayerConstraint =>
+        CardMultiplayerConstraint.MultiplayerOnly;
+
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CommonActions.CardAttack(this, cardPlay).Execute(choiceContext);

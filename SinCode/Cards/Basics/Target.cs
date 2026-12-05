@@ -30,6 +30,10 @@ public class Target() : SinCard(1, CardType.Skill, CardRarity.Basic, TargetType.
         }
 
         await CardCmd.AutoPlay(choiceContext, card, null);
+        if (card.Pile == null || card.Pile.Type == PileType.None)
+        {
+            return;
+        }
         await CardCmd.TransformToRandom(card, Owner.RunState.Rng.CombatCardGeneration);
     }
 

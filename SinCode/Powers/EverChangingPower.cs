@@ -51,10 +51,10 @@ public class EverChangingPower : SinPower, IHasSecondAmount
             await PowerCmd.Remove(power);
         }
         var allPowers = ModelDb.AllPowers.Where(p => p.Type == PowerType.Buff).ToList();
-        var addPowers = allPowers.TakeRandomUpTo(rng, Amount);
+        var addPowers = allPowers.TakeRandomUpTo(player.CombatPowerGeneration(), Amount);
         foreach (var power in addPowers)
         {
-            await PowerCmd.Apply(choiceContext, power, Owner, 1, Owner, null);
+            await PowerCmd.Apply(choiceContext, power.ToMutable(), Owner, 1, Owner, null);
         }
     }
 }

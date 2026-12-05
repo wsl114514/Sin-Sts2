@@ -11,21 +11,20 @@ namespace Sin.SinCode.Cards.Rares;
 
 public class PainfulHaste() : SinCard(1, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [
-            new CalculationBaseVar(7),
-            new ExtraDamageVar(1),
-            new CalculatedDamageVar(ValueProp.Move).WithMultiplier(
-                (card, _) =>
-                    CombatManager.Instance.History.Entries.Count(c =>
-                        c is CardExhaustedEntry e && e.Card.Owner == card.Owner
-                    )
-            ),
-        ];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(7, ValueProp.Move)];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await CommonActions.CardAttack(this, cardPlay).Execute(choiceContext);
+        await CommonActions
+            .CardAttack(
+                this,
+                cardPlay,
+                hitCount: 1
+                    + CombatManager.Instance.History.Entries.Count(c =>
+                        c is CardExhaustedEntry e && e.Card.Owner == Owner
+                    )
+            )
+            .Execute(choiceContext);
     }
 
     protected override void OnUpgrade()

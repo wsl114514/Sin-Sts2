@@ -33,11 +33,18 @@ public class TalentShift() : SinCard(1, CardType.Skill, CardRarity.Uncommon, Tar
             return;
         }
 
-        await CardPileCmd.AddGeneratedCardsToCombat(
-            cards.Select(c => CombatState!.CreateCard(GetCardResult(c), Owner)),
-            PileType.Hand,
-            Owner
-        );
+        var cardToAdded = cards.Select(GetCardResult).ToList();
+        foreach (var card in cards)
+        {
+            await CardCmd.Exhaust(choiceContext, card);
+        }
+        await CardPileCmd.Add(cardToAdded, PileType.Hand);
+
+        // await CardPileCmd.AddGeneratedCardsToCombat(
+        //     cards.Select(c => CombatState!.CreateCard(GetCardResult(c), Owner)),
+        //     PileType.Hand,
+        //     Owner
+        // );
     }
 
     private CardModel GetCardResult(CardModel original)
