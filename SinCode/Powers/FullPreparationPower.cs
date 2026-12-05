@@ -39,7 +39,7 @@ public class FullPreparationPower : SinPower, IHasSecondAmount
         await PowerCmd.Apply<FullPreparationStrengthPower>(
             choiceContext,
             Owner,
-            Amount,
+            PowerAmount,
             Owner,
             null
         );
