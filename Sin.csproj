@@ -99,7 +99,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Alchyr.Sts2.BaseLib" Version="3.4.7" PrivateAssets="All" />
+        <PackageReference Include="Alchyr.Sts2.BaseLib" Version="3.4.9" PrivateAssets="All" />
         <AdditionalFiles Include="Sin/localization/**/*.json" />
         <PackageReference Include="CSharpier.MsBuild" Version="1.2.6">
             <PrivateAssets>all</PrivateAssets>
