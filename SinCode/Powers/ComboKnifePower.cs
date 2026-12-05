@@ -14,7 +14,6 @@ public class ComboKnifePower : SinPower
 {
     public override PowerType Type => PowerType.Debuff;
     public override PowerStackType StackType => PowerStackType.Counter;
-    public override PowerInstanceType InstanceType => PowerInstanceType.Instanced;
 
     protected override object? InitInternalData() => new Data();
 
