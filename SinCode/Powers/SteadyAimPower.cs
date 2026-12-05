@@ -30,7 +30,7 @@ public class SteadyAimPower : SinPower
             || !props.IsPoweredAttack()
             || cardSource.Owner.Creature != Owner
             || cardSource.Type != CardType.Attack
-            || GetInternalData<Data>().CardsCount >= Amount
+            || GetInternalData<Data>().CardsPlayed
         )
         {
             return 1;
@@ -45,13 +45,13 @@ public class SteadyAimPower : SinPower
         if (
             card.Owner.Creature != Owner
             || card.Type != CardType.Attack
-            || GetInternalData<Data>().CardsCount >= Amount
+            || GetInternalData<Data>().CardsPlayed
         )
         {
             return Task.CompletedTask;
         }
 
-        GetInternalData<Data>().CardsCount++;
+        GetInternalData<Data>().CardsPlayed = true;
         return Task.CompletedTask;
     }
 
@@ -62,12 +62,12 @@ public class SteadyAimPower : SinPower
             return Task.CompletedTask;
         }
 
-        GetInternalData<Data>().CardsCount = 0;
+        GetInternalData<Data>().CardsPlayed = false;
         return Task.CompletedTask;
     }
 
     private class Data
     {
-        public int CardsCount;
+        public bool CardsPlayed;
     }
 }

@@ -1,7 +1,9 @@
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.ValueProps;
 using Sin.SinCode.Api;
 using Sin.SinCode.Api.Cards;
 using Sin.SinCode.Cards.Ancients;
@@ -11,8 +13,9 @@ namespace Sin.SinCode.Cards.Basics;
 
 [RegisterCharacterStarterCard(typeof(Characters.Sin), Order = 2)]
 [RegisterArchaicToothTranscendence(typeof(ThousandFaces))]
-public class Imitate() : SinCard(0, CardType.Skill, CardRarity.Basic, TargetType.AnyEnemy)
+public class Imitate() : SinCard(0, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy)
 {
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(6, ValueProp.Move)];
     public override IEnumerable<CardKeyword> CanonicalKeywords => [SinKeywords.Transform];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
@@ -61,10 +64,13 @@ public class Imitate() : SinCard(0, CardType.Skill, CardRarity.Basic, TargetType
                 );
             }
         }
+
+        await CommonActions.CardAttack(this, cardPlay).Execute(choiceContext);
     }
 
     protected override void OnUpgrade()
     {
         AddKeyword(CardKeyword.Retain);
+        DynamicVars.Damage.UpgradeValueBy(3);
     }
 }

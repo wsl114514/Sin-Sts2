@@ -10,8 +10,8 @@ public class SinCardPool : TypeListCardPoolModel, IModColorfulPhilosophersCardPo
     public override string Title => Sin.CharacterId; //This is not a display name.
     public override string EnergyColorName => Sin.CharacterId;
 
-    // public override string BigEnergyIconPath => Sin.BigEnergyIconPath;
-    // public override string TextEnergyIconPath => Sin.EnergyIconPath;
+    public override string BigEnergyIconPath => Sin.BigEnergyIconPath;
+    public override string TextEnergyIconPath => Sin.EnergyIconPath;
 
     private static readonly Material? _poolFrameMaterial = MaterialUtils.CreateHsvShaderMaterial(
         0.55f,

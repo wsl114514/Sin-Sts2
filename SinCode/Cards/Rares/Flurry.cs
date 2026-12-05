@@ -8,7 +8,7 @@ using Sin.SinCode.Api.Cards;
 
 namespace Sin.SinCode.Cards.Rares;
 
-public class Flurry() : SinCard(1, CardType.Attack, CardRarity.Rare, TargetType.Self)
+public class Flurry() : SinCard(1, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new CardsVar(2), new DamageVar(3, ValueProp.Move)];

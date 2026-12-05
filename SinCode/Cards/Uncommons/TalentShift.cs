@@ -59,7 +59,9 @@ public class TalentShift() : SinCard(1, CardType.Skill, CardRarity.Uncommon, Tar
             )
             : CardFactory.CreateRandomCardForTransform(
                 original,
-                ModelDb.CardPool<SinCardPool>().AllCards.Where(c => c.Rarity == CardRarity.Rare),
+                ModelDb
+                    .CardPool<SinCardPool>()
+                    .AllCards.Where(c => c.Rarity == CardRarity.Uncommon),
                 true,
                 rng
             );

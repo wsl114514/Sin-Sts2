@@ -19,8 +19,7 @@ public class Molt() : SinCard(1, CardType.Skill, CardRarity.Rare, TargetType.Sel
             minCount: 0,
             maxCount: RitsuLibFramework.GetMaxHandSize(Owner)
         );
-        RitsuLibFramework.GetModPlayerRng(Owner, "", "");
-        var copies = cards.Select(c => CombatState!.CreateCard(c, Owner)).ToList();
+        var copies = cards.Select(c => c.CreateClone()).ToList();
         foreach (var card in copies)
         {
             card.AddKeyword(CardKeyword.Exhaust);

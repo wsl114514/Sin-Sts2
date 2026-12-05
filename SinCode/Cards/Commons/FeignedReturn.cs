@@ -26,7 +26,7 @@ public class FeignedReturn() : SinCard(2, CardType.Attack, CardRarity.Common, Ta
         foreach (var card in cards)
         {
             await CardCmd.AutoPlay(choiceContext, card, null);
-            if (card.Pile is not { Type: PileType.Discard })
+            if (card.Pile is { Type: PileType.Discard or PileType.None })
             {
                 continue;
             }

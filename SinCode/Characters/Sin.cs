@@ -13,10 +13,8 @@ public class Sin : ModCharacterTemplate<SinCardPool, SinRelicPool, SinPotionPool
     public const string CharacterId = "Sin";
     public static readonly Color Color = new(0.8f, 0.94f, 1f);
 
-    // public const string EnergyIconPath =
-    //     "res://Sin/..";
-    // public const string BigEnergyIconPath =
-    //     "res://Sin/..";
+    public const string EnergyIconPath = "res://Sin/images/energy/sin_energy_icon.png";
+    public const string BigEnergyIconPath = "res://Sin/images/energy/sin_energy_icon_big.png";
 
     public override Color NameColor => Color;
     public override Color EnergyLabelOutlineColor => Color;
@@ -26,13 +24,8 @@ public class Sin : ModCharacterTemplate<SinCardPool, SinRelicPool, SinPotionPool
     public override int StartingHp => 70;
     public override int StartingGold => 77;
 
-    // public override CharacterAssetProfile AssetProfile =>
-    //     CharacterAssetProfiles.Merge(
-    //         CharacterAssetProfiles.Ironclad(),
-    //             new(
-    //                 )
-    //         )
-    //     );
+    public override CharacterAssetProfile AssetProfile =>
+        CharacterAssetProfiles.Merge(CharacterAssetProfiles.Ironclad(), new());
 
     public override float AttackAnimDelay => 0.15f;
     public override float CastAnimDelay => 1f;

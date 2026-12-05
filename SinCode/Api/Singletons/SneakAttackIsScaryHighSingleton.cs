@@ -17,6 +17,8 @@ public class SneakAttackIsScaryHighSingleton() : HookedSingletonModel(hookType: 
             return Task.CompletedTask;
         }
         CardCmd.Upgrade(card);
+        if (card.DeckVersion != null)
+            CardCmd.Upgrade(card.DeckVersion);
         return Task.CompletedTask;
     }
 }

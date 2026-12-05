@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -19,19 +20,6 @@ public class StrangeStone : SinRelic
     private int _elitesDefeated;
     public override RelicRarity Rarity => RelicRarity.Common;
 
-    public override async Task AfterPlayerTurnStart(
-        PlayerChoiceContext choiceContext,
-        Player player
-    )
-    {
-        if (player != Owner || Status != RelicStatus.Active)
-        {
-            return;
-        }
-        await CardPileCmd.Add(Owner.RunState.CreateCard<OddStone>(Owner), PileType.Hand);
-        Status = RelicStatus.Normal;
-    }
-
     public override bool ShowCounter => true;
 
     public override int DisplayAmount => ElitesDefeated;
@@ -50,6 +38,21 @@ public class StrangeStone : SinRelic
         }
     }
 
+    public override async Task BeforeHandDraw(
+        Player player,
+        PlayerChoiceContext choiceContext,
+        ICombatState combatState
+    )
+    {
+        if (player != Owner || player.PlayerCombatState!.TurnNumber != 1)
+        {
+            return;
+        }
+
+        var card = combatState.CreateCard<OddStone>(Owner);
+        await CardPileCmd.Add(card, PileType.Hand);
+    }
+
     public override async Task AfterCombatVictory(CombatRoom room)
     {
         if (room.RoomType != RoomType.Elite)
@@ -63,11 +66,5 @@ public class StrangeStone : SinRelic
             return;
         }
         await RelicCmd.Replace(this, ModelDb.Relic<FlawlessGem>().ToMutable());
-    }
-
-    public override Task BeforeCombatStart()
-    {
-        Status = RelicStatus.Active;
-        return Task.CompletedTask;
     }
 }

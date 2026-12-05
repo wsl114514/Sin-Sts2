@@ -11,7 +11,7 @@ public class DesperateEscape() : SinCard(2, CardType.Skill, CardRarity.Rare, Tar
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        var handCards = PileType.Hand.GetPile(Owner).Cards;
+        var handCards = PileType.Hand.GetPile(Owner).Cards.ToList();
         foreach (var card in handCards)
         {
             await CardCmd.AutoPlay(choiceContext, card, null);
