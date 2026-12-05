@@ -20,7 +20,11 @@ public class CoinFlip() : SinCard(0, CardType.Attack, CardRarity.Common, TargetT
 
     public override async Task AfterGoldGained(Player player)
     {
-        if (player != Owner)
+        if (!IsMutable || player != Owner)
+        {
+            return;
+        }
+        if (Pile == null || Pile.Type == PileType.Hand || Pile.Type == PileType.Deck)
         {
             return;
         }
