@@ -5,8 +5,8 @@
   "SIN_POWER_ACCUMULATE_POWER.description": "每获得[blue]1[/blue][gold]金币[/gold]，获得[blue]1[/blue]点[gold]格挡[/gold]。",
   "SIN_POWER_ACCUMULATE_POWER.smartDescription": "每获得[blue]1[/blue][gold]金币[/gold]，获得[blue]{Amount}[/blue]点[gold]格挡[/gold]。",
   "SIN_POWER_ACCUMULATE_POWER.title": "积累",
-  "SIN_POWER_BEST_POSTURE_POWER.description": "每当你获得[blue]1[/blue]次正面状态时，抽[blue]1[/blue]张牌。",
-  "SIN_POWER_BEST_POSTURE_POWER.smartDescription": "每当你获得[blue]1[/blue]次正面状态时，抽[blue]1[/blue]张牌。",
+  "SIN_POWER_BEST_POSTURE_POWER.description": "每当你获得[blue]4[/blue]次正面状态时，抽[blue]1[/blue]张牌。",
+  "SIN_POWER_BEST_POSTURE_POWER.smartDescription": "每当你获得[blue]{Threshold}[/blue]次正面状态时，抽[blue]1[/blue]张牌。",
   "SIN_POWER_BEST_POSTURE_POWER.title": "最佳姿态",
   "SIN_POWER_BLOCKING_DAGGER_POWER.description": "每当你打出[blue]1[/blue]张攻击牌时，获得[blue]2[/blue]点[gold]格挡[/gold]。",
   "SIN_POWER_BLOCKING_DAGGER_POWER.smartDescription": "每当你打出[blue]1[/blue]张攻击牌时，获得[blue]{Amount}[/blue]点[gold]格挡[/gold]。",
@@ -38,9 +38,6 @@
   "SIN_POWER_DEAD_SKIN_POWER.description": "每当你变化或消耗[blue]1[/blue]张牌时，获得[blue]1[/blue]点[gold]格挡[/gold]。",
   "SIN_POWER_DEAD_SKIN_POWER.smartDescription": "每当你变化或消耗[blue]1[/blue]张牌时，获得[blue]{Amount}[/blue]点[gold]格挡[/gold]。",
   "SIN_POWER_DEAD_SKIN_POWER.title": "死皮",
-  "SIN_POWER_DECEIT_POWER.description": "去除自身所有[gold]盗窃[/gold]。\n如果去除正好[blue]15[/blue]层[gold]盗窃[/gold]，则将所有意图为攻击的敌人击晕。",
-  "SIN_POWER_DECEIT_POWER.smartDescription": "去除自身所有[gold]盗窃[/gold]。\n如果去除正好[blue]{TheftThreshold}[/blue]层[gold]盗窃[/gold]，则将所有意图为攻击的敌人击晕。",
-  "SIN_POWER_DECEIT_POWER.title": "欺瞒",
   "SIN_POWER_EVER_CHANGING_POWER.description": "每回合开始时失去[blue]1[/blue]种随机正面状态，获得[blue]2[/blue]种随机正面状态。\n（不会失去[gold]盗窃[/gold]）",
   "SIN_POWER_EVER_CHANGING_POWER.smartDescription": "每回合开始时失去[blue]{LoseAmount}[/blue]种随机正面状态，获得[blue]{Amount}[/blue]种随机正面状态。\n（不会失去[gold]盗窃[/gold]）",
   "SIN_POWER_EVER_CHANGING_POWER.title": "千变万化",
@@ -129,5 +126,7 @@
   "SIN_POWER_UNKNOWN_ORIGIN_POWER.title": "来路不明",
   "SIN_POWER_WASTE_NOT_POWER.description": "每回合开始时，将你的[gold]消耗牌堆[/gold]中的[blue]2[/blue]张随机[gold]消耗[/gold]牌或[gold]虚无[/gold]牌放入你的手牌。",
   "SIN_POWER_WASTE_NOT_POWER.smartDescription": "每回合开始时，将你的[gold]消耗牌堆[/gold]中的[blue]{Amount}[/blue]张随机[gold]消耗[/gold]牌或[gold]虚无[/gold]牌放入你的手牌。",
-  "SIN_POWER_WASTE_NOT_POWER.title": "物尽其用"
+  "SIN_POWER_WASTE_NOT_POWER.title": "物尽其用",
+  "SIN_POWER_FULL_PREPARATION_STRENGTH_POWER.description": "临时力量-待修改",
+  "SIN_POWER_FULL_PREPARATION_STRENGTH_POWER.title": "临时力量"
 }

@@ -33,4 +33,9 @@ public class Impersonate() : SinCard(1, CardType.Skill, CardRarity.Uncommon, Tar
             await PowerCmd.Remove(dexterity);
         }
     }
+
+    protected override void OnUpgrade()
+    {
+        AddKeyword(CardKeyword.Retain);
+    }
 }
