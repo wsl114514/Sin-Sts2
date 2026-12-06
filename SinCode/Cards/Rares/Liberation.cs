@@ -15,11 +15,7 @@ public class Liberation() : SinCard(3, CardType.Skill, CardRarity.Rare, TargetTy
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        var power = await CommonActions.Apply<LiberationPower>(choiceContext, this, cardPlay);
-        foreach (var p in power)
-        {
-            p.AppendCards(PileType.Hand.GetPile(Owner).Cards);
-        }
+        await CommonActions.Apply<LiberationPower>(choiceContext, this, cardPlay);
     }
 
     protected override void OnUpgrade()

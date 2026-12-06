@@ -91,6 +91,23 @@ public class LiberationPower : SinPower, ISecondaryResourceHookListener
         }
     }
 
+    public override Task AfterPowerAmountChanged(
+        PlayerChoiceContext choiceContext,
+        PowerModel power,
+        decimal amount,
+        Creature? applier,
+        CardModel? cardSource
+    )
+    {
+        var player = Owner.Player;
+        if (power != this || amount <= 0 || player == null)
+        {
+            return Task.CompletedTask;
+        }
+        AppendCards(PileType.Hand.GetPile(player).Cards);
+        return Task.CompletedTask;
+    }
+
     private class Data
     {
         public List<CardModel> Cards = [];

@@ -1,3 +1,4 @@
+using BaseLib.Abstracts;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -21,7 +22,11 @@ public class DazzlePower : SinPower
             return;
         }
         var rng = cardSource.Owner.CombatPowerGeneration();
-        var allPowers = ModelDb.AllPowers.Where(p => p.Type == PowerType.Buff).ToList();
+        var allPowers = ModelDb
+            .AllPowers.Where(p =>
+                p is SinPower and not IHasSecondAmount && p.Type == PowerType.Buff
+            )
+            .ToList();
         var addPowers = allPowers.TakeRandomUpTo(rng, Amount);
         foreach (var power in addPowers)
         {

@@ -50,7 +50,11 @@ public class EverChangingPower : SinPower, IHasSecondAmount
         {
             await PowerCmd.Remove(power);
         }
-        var allPowers = ModelDb.AllPowers.Where(p => p.Type == PowerType.Buff).ToList();
+        var allPowers = ModelDb
+            .AllPowers.Where(p =>
+                p is SinPower and not IHasSecondAmount && p.Type == PowerType.Buff
+            )
+            .ToList();
         var addPowers = allPowers.TakeRandomUpTo(player.CombatPowerGeneration(), Amount);
         foreach (var power in addPowers)
         {

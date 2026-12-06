@@ -1,6 +1,5 @@
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
-using MegaCrit.Sts2.Core.Factories;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using STS2RitsuLib.Interop.AutoRegistration;
@@ -23,14 +22,18 @@ public class TransformAncientSingleton() : HookedSingletonModel(hookType: HookTy
         var energy = card.EnergyCost.GetResolved();
 
         var rng = card.Owner.RunState.Rng.CombatCardSelection;
-        var result = CardFactory.CreateRandomCardForTransform(
-            card,
+        var result = rng.NextItem(
             ModelDb.AllCards.Where(cardModel =>
                 cardModel is { Rarity: CardRarity.Ancient, Type: CardType.Attack or CardType.Skill }
-            ),
-            true,
-            rng
+            )
         );
+        if (result == null)
+        {
+            return;
+        }
+
+        result = result.ToMutable();
+        CombatState!.AddCard(result, card.Owner);
         result.AddKeyword(SinKeywords.TransformAncient);
 
         for (var i = 0; i < upgradeAmount; i++)

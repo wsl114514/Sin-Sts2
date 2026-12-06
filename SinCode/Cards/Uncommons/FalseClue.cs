@@ -9,7 +9,7 @@ using Sin.SinCode.Powers;
 
 namespace Sin.SinCode.Cards.Uncommons;
 
-public class FalseClue() : SinCard(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public class FalseClue() : SinCard(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<FalseCluePower>(6)];
     protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
