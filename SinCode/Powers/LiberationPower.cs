@@ -30,11 +30,17 @@ public class LiberationPower : SinPower, ISecondaryResourceHookListener
             return;
         }
         GetInternalData<Data>().Cards.Remove(card);
+        var pile = card.Pile;
+        if (pile == null || pile.Type == PileType.None)
+        {
+            return;
+        }
         var result = await CardCmd.TransformToRandom(
             card,
             card.Owner.RunState.Rng.CombatCardGeneration
         );
         CardCmd.Upgrade(result.cardAdded);
+        await CardPileCmd.Add(result.cardAdded, PileType.Discard);
     }
 
     public override bool TryModifyEnergyCostInCombatLate(

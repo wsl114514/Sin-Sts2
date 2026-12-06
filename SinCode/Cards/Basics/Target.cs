@@ -4,6 +4,7 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.ValueProps;
+using Sin.SinCode.Api;
 using Sin.SinCode.Api.Cards;
 using STS2RitsuLib.Interop.AutoRegistration;
 
@@ -34,7 +35,14 @@ public class Target() : SinCard(1, CardType.Skill, CardRarity.Basic, TargetType.
         {
             return;
         }
-        await CardCmd.TransformToRandom(card, Owner.RunState.Rng.CombatCardGeneration);
+
+        var result = SinUtils.GetTransformResult(
+            card,
+            Owner.RunState.Rng.CombatCardGeneration,
+            card.Pool,
+            c => c.Type == card.Type
+        );
+        await CardCmd.Transform(card, result);
     }
 
     protected override void OnUpgrade()

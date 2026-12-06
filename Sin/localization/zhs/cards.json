@@ -225,7 +225,7 @@
   "SIN_CARD_TAKE_WARNING.title": "引以为戒",
   "SIN_CARD_TALENT_SHIFT.description": "消耗{Cards:diff()}张牌，将{Cards:diff()}张随机[gold]稀有[/gold]牌放入手牌。\n如果消耗[gold]诅咒[/gold]或[gold]状态[/gold]牌，则将其变化为随机[gold]无色牌[/gold]。",
   "SIN_CARD_TALENT_SHIFT.title": "天赋变化",
-  "SIN_CARD_TARGET.description": "获得{Block:diff()}点[gold]格挡[/gold]。\n选择一张手牌[gold]打出[/gold]并[gold]变化[/gold]。",
+  "SIN_CARD_TARGET.description": "获得{Block:diff()}点[gold]格挡[/gold]。\n选择一张手牌[gold]打出[/gold]并[gold]变化[/gold]为相同类型的牌·。",
   "SIN_CARD_TARGET.selectionScreenPrompt": "选择一张手牌打出并变化。",
   "SIN_CARD_TARGET.title": "目标",
   "SIN_CARD_THIRD_HAND.description": "从抽牌堆选择1张牌放入手牌。\n在手牌中放入1张[gold]粘液[/gold]。",

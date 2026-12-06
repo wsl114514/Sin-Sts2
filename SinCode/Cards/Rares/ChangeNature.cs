@@ -9,6 +9,8 @@ namespace Sin.SinCode.Cards.Rares;
 public class ChangeNature() : SinCard(2, CardType.Skill, CardRarity.Rare, TargetType.AnyPlayer)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    public override CardMultiplayerConstraint MultiplayerConstraint =>
+        CardMultiplayerConstraint.MultiplayerOnly;
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

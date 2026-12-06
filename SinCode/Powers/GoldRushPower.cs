@@ -19,8 +19,6 @@ public class GoldRushPower : SinPower
         {
             return;
         }
-
-        var player = cardSource.Owner;
-        await PlayerCmd.GainGold(Amount, player);
+        await PowerCmd.Apply<Theft>(choiceContext, Owner, Amount, Owner, null);
     }
 }

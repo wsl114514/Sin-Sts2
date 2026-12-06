@@ -33,8 +33,8 @@ public class RepeatOffenderPower : SinPower, ISecondaryResourceHookListener
         && (
             card.Keywords.Contains(CardKeyword.Exhaust)
             || card.Keywords.Contains(CardKeyword.Ethereal)
-                && GetInternalData<Data>().CardPlayed > Amount
-        );
+        )
+        && GetInternalData<Data>().CardPlayed < Amount;
 
     public override bool TryModifyStarCost(
         CardModel card,
