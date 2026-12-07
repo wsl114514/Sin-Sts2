@@ -34,7 +34,9 @@ public class ThiefGloveLeft : SinRelic
         }
 
         var relics = ModelDb.AllRelics.Where(c =>
-            c.Rarity == RelicRarity.Shop && Owner.UnlockState.Relics.Contains(c)
+            c.Rarity == RelicRarity.Shop
+            && Owner.UnlockState.Relics.Contains(c)
+            && !Owner.Relics.Contains(c)
         );
         var relic = Owner.RelicGeneration().NextItem(relics);
         if (relic == null)
@@ -42,7 +44,7 @@ public class ThiefGloveLeft : SinRelic
             return;
         }
 
-        await RelicCmd.Obtain(relic, Owner);
+        await RelicCmd.Obtain(relic.ToMutable(), Owner);
     }
 
     public override decimal ModifyMerchantPrice(

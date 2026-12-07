@@ -46,7 +46,7 @@ public class ThiefGloveRight : SinRelic
         {
             return;
         }
-        await PotionCmd.TryToProcure(potion, Owner);
+        await PotionCmd.TryToProcure(potion.ToMutable(), Owner);
     }
 
     public override decimal ModifyMerchantPrice(
