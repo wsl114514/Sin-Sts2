@@ -10,7 +10,7 @@ namespace Sin.SinCode.Cards.Uncommons;
 public class Trade() : SinSpendGoldCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new SpendGoldVar(16), new EnergyVar(1)];
+        [new SpendGoldVar(8), new EnergyVar(1)];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
