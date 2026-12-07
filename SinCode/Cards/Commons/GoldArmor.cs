@@ -11,7 +11,7 @@ namespace Sin.SinCode.Cards.Commons;
 public class GoldArmor() : SinSpendGoldCard(0, CardType.Skill, CardRarity.Common, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new SpendGoldVar(15), new BlockVar(10, ValueProp.Move)];
+        [new SpendGoldVar(8), new BlockVar(10, ValueProp.Move)];
     public override bool GainsBlock => true;
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)

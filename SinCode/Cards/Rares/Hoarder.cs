@@ -12,7 +12,7 @@ public class Hoarder() : SinCard(2, CardType.Attack, CardRarity.Rare, TargetType
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [
             new CalculationBaseVar(35),
-            new ExtraDamageVar(4),
+            new ExtraDamageVar(3),
             new CalculatedDamageVar(ValueProp.Move).WithMultiplier(
                 (card, _) =>
                 {

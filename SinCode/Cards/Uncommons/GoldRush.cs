@@ -7,7 +7,7 @@ using Sin.SinCode.Powers;
 
 namespace Sin.SinCode.Cards.Uncommons;
 
-public class GoldRush() : SinCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public class GoldRush() : SinCard(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<GoldRushPower>(3)];
 

@@ -9,12 +9,12 @@ using Sin.SinCode.Api.Cards;
 
 namespace Sin.SinCode.Cards.Rares;
 
-public class Elusive() : SinCard(1, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
+public class Elusive() : SinCard(2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [
             new CalculationBaseVar(8),
-            new ExtraDamageVar(8),
+            new ExtraDamageVar(4),
             new CalculatedDamageVar(ValueProp.Move).WithMultiplier(
                 (card, _) =>
                     CombatManager.Instance.History.Entries.Count(e =>
@@ -31,6 +31,6 @@ public class Elusive() : SinCard(1, CardType.Attack, CardRarity.Rare, TargetType
 
     protected override void OnUpgrade()
     {
-        DynamicVars.ExtraDamage.UpgradeValueBy(3);
+        DynamicVars.ExtraDamage.UpgradeValueBy(1);
     }
 }

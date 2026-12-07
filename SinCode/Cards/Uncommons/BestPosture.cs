@@ -7,7 +7,7 @@ using Sin.SinCode.Powers;
 
 namespace Sin.SinCode.Cards.Uncommons;
 
-public class BestPosture() : SinCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public class BestPosture() : SinCard(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<BestPosturePower>(1)];
 
