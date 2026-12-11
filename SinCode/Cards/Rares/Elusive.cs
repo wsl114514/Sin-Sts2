@@ -14,7 +14,7 @@ public class Elusive() : SinCard(2, CardType.Attack, CardRarity.Rare, TargetType
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [
             new CalculationBaseVar(8),
-            new ExtraDamageVar(4),
+            new ExtraDamageVar(2),
             new CalculatedDamageVar(ValueProp.Move).WithMultiplier(
                 (card, _) =>
                     CombatManager.Instance.History.Entries.Count(e =>

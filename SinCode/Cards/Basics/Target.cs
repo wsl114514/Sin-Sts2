@@ -36,13 +36,19 @@ public class Target() : SinCard(1, CardType.Skill, CardRarity.Basic, TargetType.
             return;
         }
 
-        var result = SinUtils.GetTransformResult(
-            card,
-            Owner.RunState.Rng.CombatCardGeneration,
-            card.Pool,
-            c => c.Type == card.Type
-        );
-        await CardCmd.Transform(card, result);
+        if (card.Type is CardType.Attack or CardType.Skill)
+        {
+            var result = SinUtils.GetTransformResult(
+                card,
+                Owner.RunState.Rng.CombatCardGeneration,
+                card.Pool,
+                c => c.Type == card.Type
+            );
+            await CardCmd.Transform(card, result);
+            return;
+        }
+
+        await CardCmd.TransformToRandom(card, Owner.RunState.Rng.CombatCardGeneration);
     }
 
     protected override void OnUpgrade()

@@ -19,7 +19,8 @@ public class SlipperyPlayer : SinPower
         decimal amount,
         ValueProp props,
         Creature? dealer,
-        CardModel? cardSource
+        CardModel? cardSource,
+        DamagePreviewTiming timing
     )
     {
         return target != Owner || amount < 1M ? amount : 1M;

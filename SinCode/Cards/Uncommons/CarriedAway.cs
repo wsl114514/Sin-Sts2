@@ -13,15 +13,20 @@ namespace Sin.SinCode.Cards.Uncommons;
 
 public class CarriedAway() : SinCard(0, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(4, ValueProp.Move)];
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+        [
+            new CalculationBaseVar(5),
+            new ExtraDamageVar(1),
+            new CalculatedDamageVar(ValueProp.Move).WithMultiplier(
+                (card, _) => card.Owner.Creature.GetPowerAmount<Theft>()
+            ),
+        ];
     protected override IEnumerable<IHoverTip> AdditionalHoverTips =>
         [HoverTipFactory.FromPower<Theft>()];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await CommonActions
-            .CardAttack(this, cardPlay, hitCount: Owner.Creature.GetPowerAmount<Theft>())
-            .Execute(choiceContext);
+        await CommonActions.CardAttack(this, cardPlay).Execute(choiceContext);
         var target = cardPlay.Target;
         var swipe = target?.GetPower<SwipePower>();
         var card = swipe?.StolenCard;
@@ -31,12 +36,12 @@ public class CarriedAway() : SinCard(0, CardType.Attack, CardRarity.Uncommon, Ta
         }
         RunState.AddCard(card.DeckVersion, Owner);
         await CardPileCmd.Add(card, PileType.Hand);
-        await CardPileCmd.Add(card, PileType.Deck);
+        await CardPileCmd.Add(card.DeckVersion, PileType.Deck);
         await PowerCmd.Remove(swipe);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(1);
+        DynamicVars.CalculationBase.UpgradeValueBy(1);
     }
 }

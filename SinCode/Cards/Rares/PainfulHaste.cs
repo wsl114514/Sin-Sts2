@@ -29,6 +29,6 @@ public class PainfulHaste() : SinCard(1, CardType.Attack, CardRarity.Rare, Targe
 
     protected override void OnUpgrade()
     {
-        DynamicVars.CalculationBase.UpgradeValueBy(3);
+        DynamicVars.Damage.UpgradeValueBy(3);
     }
 }

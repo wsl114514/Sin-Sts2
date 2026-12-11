@@ -20,7 +20,7 @@ public class SlipAway() : SinCard(1, CardType.Skill, CardRarity.Uncommon, Target
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        var count = (
+        var cards = (
             await CommonActions.SelectCards(
                 this,
                 CardSelectorPrefs.ExhaustSelectionPrompt,
@@ -28,7 +28,12 @@ public class SlipAway() : SinCard(1, CardType.Skill, CardRarity.Uncommon, Target
                 PileType.Hand,
                 count: DynamicVars.Cards.IntValue
             )
-        ).Count();
+        ).ToList();
+        var count = cards.Count;
+        foreach (var card in cards)
+        {
+            await CardCmd.Exhaust(choiceContext, card);
+        }
         await CardPileCmd.AddGeneratedCardsToCombat(
             Enumerable.Range(0, count).Select(_ => CombatState!.CreateCard<Escape>(Owner)).ToList(),
             PileType.Hand,

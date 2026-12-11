@@ -4,9 +4,9 @@
   "author": "iouter, w_s_L, AOShiRo",
   "description": "Add a new character",
   "version": "VERSION_PLACEHOLDER",
-  "min_game_version": "0.114.0",
+  "min_game_version": "0.115.0",
   "has_pck": true,
   "has_dll": true,
-  "dependencies": [{ "id": "BaseLib", "min_version": "3.4.9" }, { "id": "STS2-RitsuLib", "min_version": "0.6.16"}],
+  "dependencies": [{ "id": "BaseLib", "min_version": "3.4.9" }, { "id": "STS2-RitsuLib", "min_version": "0.6.18"}],
   "affects_gameplay": true
 }

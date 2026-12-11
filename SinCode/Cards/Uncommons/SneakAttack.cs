@@ -5,9 +5,9 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using Sin.SinCode.Api;
 using Sin.SinCode.Api.Cards;
 
-namespace Sin.SinCode.Cards.Commons;
+namespace Sin.SinCode.Cards.Uncommons;
 
-public class SneakAttack() : SinCard(0, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+public class SneakAttack() : SinCard(0, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
     private const string MinDamage = "MinDamage";
     private const string MaxDamage = "MaxDamage";

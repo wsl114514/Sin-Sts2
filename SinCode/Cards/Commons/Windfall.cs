@@ -31,7 +31,7 @@ public class Windfall() : SinCard(1, CardType.Attack, CardRarity.Common, TargetT
                 .Range(0, DynamicVars.Cards.IntValue)
                 .Select(_ => CombatState.CreateCard<Cost>(Owner))
                 .ToList(),
-            PileType.Draw,
+            PileType.Discard,
             Owner
         );
     }
