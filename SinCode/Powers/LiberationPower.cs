@@ -25,22 +25,51 @@ public class LiberationPower : SinPower, ISecondaryResourceHookListener
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         var card = cardPlay.Card;
-        if (!ShouldModifyCost(card))
+        if (!ShouldModifyCost(card) || !cardPlay.IsLastInSeries)
         {
             return;
         }
         GetInternalData<Data>().Cards.Remove(card);
-        var pile = card.Pile;
-        if (pile == null || pile.Type == PileType.None)
+        if (
+            CombatManager.Instance.IsOverOrEnding
+            || card.HasBeenRemovedFromState
+            || card.Pile == null
+            || !card.Pile.Type.IsCombatPile()
+            || !card.IsTransformable
+        )
         {
             return;
         }
-        var result = await CardCmd.TransformToRandom(
-            card,
-            card.Owner.RunState.Rng.CombatCardGeneration
-        );
-        CardCmd.Upgrade(result.cardAdded);
-        await CardPileCmd.Add(result.cardAdded, PileType.Discard);
+        if (card.Pile.Type == PileType.Play)
+        {
+            await CardPileCmd.Add(card, PileType.Discard);
+            if (
+                CombatManager.Instance.IsOverOrEnding
+                || card.HasBeenRemovedFromState
+                || card.Pile == null
+                || !card.Pile.Type.IsCombatPile()
+                || !card.IsTransformable
+            )
+            {
+                return;
+            }
+        }
+        var results = (
+            await CardCmd.Transform(
+                [new CardTransformation(card)],
+                card.Owner.RunState.Rng.CombatCardGeneration
+            )
+        ).ToList();
+        if (results.Count == 0)
+        {
+            return;
+        }
+        var transformed = results[0].cardAdded;
+        CardCmd.Upgrade(transformed);
+        if (transformed.Pile?.Type != PileType.Discard)
+        {
+            await CardPileCmd.Add(transformed, PileType.Discard);
+        }
     }
 
     public override bool TryModifyEnergyCostInCombatLate(

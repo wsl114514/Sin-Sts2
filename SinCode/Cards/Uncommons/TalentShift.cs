@@ -6,7 +6,6 @@ using MegaCrit.Sts2.Core.Factories;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Models.CardPools;
 using Sin.SinCode.Api.Cards;
 using Sin.SinCode.Characters;
 
@@ -38,33 +37,18 @@ public class TalentShift() : SinCard(1, CardType.Skill, CardRarity.Uncommon, Tar
         {
             await CardCmd.Exhaust(choiceContext, card);
         }
-        await CardPileCmd.Add(cardToAdded, PileType.Hand);
-
-        // await CardPileCmd.AddGeneratedCardsToCombat(
-        //     cards.Select(c => CombatState!.CreateCard(GetCardResult(c), Owner)),
-        //     PileType.Hand,
-        //     Owner
-        // );
+        await CardPileCmd.AddGeneratedCardsToCombat(cardToAdded, PileType.Hand, Owner);
     }
 
     private CardModel GetCardResult(CardModel original)
     {
         var rng = RunState!.Rng.CombatCardGeneration;
-        return original.Type is CardType.Curse or CardType.Status
-            ? CardFactory.CreateRandomCardForTransform(
-                original,
-                ModelDb.CardPool<ColorlessCardPool>().AllCards,
-                true,
-                rng
-            )
-            : CardFactory.CreateRandomCardForTransform(
-                original,
-                ModelDb
-                    .CardPool<SinCardPool>()
-                    .AllCards.Where(c => c.Rarity == CardRarity.Uncommon),
-                true,
-                rng
-            );
+        return CardFactory.CreateRandomCardForTransform(
+            original,
+            ModelDb.CardPool<SinCardPool>().AllCards.Where(c => c.Rarity == CardRarity.Rare),
+            true,
+            rng
+        );
     }
 
     protected override void OnUpgrade()

@@ -12,7 +12,8 @@ public class Bounty() : SinCard(2, CardType.Attack, CardRarity.Uncommon, TargetT
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new DamageVar(15, ValueProp.Move), new GoldVar(30)];
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    public override IEnumerable<CardKeyword> CanonicalKeywords =>
+        [CardKeyword.Retain, CardKeyword.Exhaust];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

@@ -9,25 +9,20 @@ namespace Sin.SinCode.Cards.Uncommons;
 
 public class Punish() : SinCard(0, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [
-            new CalculationBaseVar(6),
-            new ExtraDamageVar(1),
-            new CalculatedDamageVar(ValueProp.Move).WithMultiplier(
-                (card, _) =>
-                    PileType
-                        .Draw.GetPile(card.Owner)
-                        .Cards.Count(c => c.Keywords.Contains(CardKeyword.Exhaust))
-            ),
-        ];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(4, ValueProp.Move)];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await CommonActions.CardAttack(this, cardPlay).Execute(choiceContext);
+        var exhaustCount = PileType
+            .Exhaust.GetPile(Owner)
+            .Cards.Count(c => c.Keywords.Contains(CardKeyword.Exhaust));
+        await CommonActions
+            .CardAttack(this, cardPlay, hitCount: 1 + exhaustCount)
+            .Execute(choiceContext);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.CalculationBase.UpgradeValueBy(2);
+        DynamicVars.Damage.UpgradeValueBy(1);
     }
 }

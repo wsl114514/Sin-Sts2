@@ -10,6 +10,7 @@ namespace Sin.SinCode.Cards.Ancients;
 public class TurnFortune() : SinCard(2, CardType.Power, CardRarity.Ancient, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<TurnFortunePower>(2)];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Innate];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

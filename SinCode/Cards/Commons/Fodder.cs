@@ -16,7 +16,7 @@ public class Fodder() : SinCard(0, CardType.Attack, CardRarity.Common, TargetTyp
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CommonActions.CardAttack(this, cardPlay).Execute(choiceContext);
-        await CommonActions.Apply<FodderPower>(choiceContext, this, cardPlay);
+        await CommonActions.ApplySelf<FodderPower>(choiceContext, this);
     }
 
     protected override void OnUpgrade()
