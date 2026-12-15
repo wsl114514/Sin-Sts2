@@ -32,7 +32,7 @@
   "SIN_CARD_CARRIED_AWAY.title": "上头",
   "SIN_CARD_CASH_OUT.description": "[gold]盗窃[/gold]给予的[gold]金币[/gold]翻倍。",
   "SIN_CARD_CASH_OUT.title": "变现",
-  "SIN_CARD_CAST_BRICK.description": "你每消耗或变化8张牌，就获得{Energy:energyIcons()}。",
+  "SIN_CARD_CAST_BRICK.description": "你每消耗或变化5张牌，就获得{Energy:energyIcons()}。",
   "SIN_CARD_CAST_BRICK.title": "抛砖引玉",
   "SIN_CARD_CHAMELEON.description": "将{Cards:diff()}张手牌变化为随机[gold]罕见[/gold]卡牌。\n如果变化[gold]诅咒[/gold]或[gold]状态[/gold]牌，则将其变化为随机[gold]普通[/gold]牌。",
   "SIN_CARD_CHAMELEON.title": "变色龙",

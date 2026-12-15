@@ -18,7 +18,7 @@ public class CastBrickPower : SinPower, IHasSecondAmount, IAfterTransform
     protected override object InitInternalData() => new Data();
 
     private const string CardsLimit = "CardsLimit";
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new(CardsLimit, 8)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new(CardsLimit, 5)];
 
     private async Task AddCount()
     {
