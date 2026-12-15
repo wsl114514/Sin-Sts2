@@ -16,8 +16,7 @@ namespace Sin.SinCode.Cards.Ancients;
 
 public class ThousandFaces() : SinCard(0, CardType.Skill, CardRarity.Ancient, TargetType.AllEnemies)
 {
-    public override IEnumerable<CardKeyword> CanonicalKeywords =>
-        [SinKeywords.TransformAncient, CardKeyword.Eternal];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Eternal];
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(14, ValueProp.Move)];
 

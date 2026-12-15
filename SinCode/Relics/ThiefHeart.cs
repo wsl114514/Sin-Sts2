@@ -43,7 +43,7 @@ public class ThiefHeart : SinRelic, IAfterTransform
             return;
         }
 
-        if (amount < 0)
+        if (amount <= 0)
         {
             return;
         }

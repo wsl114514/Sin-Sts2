@@ -14,23 +14,25 @@ public static class SinUtils
         Player player,
         CardModel original,
         CardPoolModel? cardPool = null,
-        Func<CardModel, bool>? filter = null
+        Func<CardModel, bool>? filter = null,
+        bool onlyOverrideForCurseOrStatus = false
     )
     {
-        return await Transform(player, [original], cardPool, filter);
+        return await Transform(player, [original], cardPool, filter, onlyOverrideForCurseOrStatus);
     }
 
     public static async Task<IEnumerable<CardPileAddResult>> Transform(
         Player player,
         CardModel[] originals,
         CardPoolModel? cardPool = null,
-        Func<CardModel, bool>? filter = null
+        Func<CardModel, bool>? filter = null,
+        bool onlyOverrideForCurseOrStatus = false
     )
     {
         var rng = player.RunState.Rng.CombatCardGeneration;
         var results = originals.Select(o => new CardTransformation(
             o,
-            GetTransformResult(o, rng, cardPool, filter)
+            GetTransformResult(o, rng, cardPool, filter, onlyOverrideForCurseOrStatus)
         ));
         return await CardCmd.Transform(results, rng);
     }
@@ -39,10 +41,12 @@ public static class SinUtils
         CardModel original,
         Rng rng,
         CardPoolModel? cardPool = null,
-        Func<CardModel, bool>? filter = null
+        Func<CardModel, bool>? filter = null,
+        bool onlyOverrideForCurseOrStatus = false
     )
     {
-        if (cardPool is null || original.Type is not CardType.Curse and CardType.Status)
+        var isCurseOrStatus = original.Type is CardType.Curse or CardType.Status;
+        if (cardPool is null || (onlyOverrideForCurseOrStatus && !isCurseOrStatus))
         {
             return CardFactory.CreateRandomCardForTransform(original, true, rng);
         }

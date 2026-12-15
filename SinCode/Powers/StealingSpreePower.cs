@@ -1,5 +1,7 @@
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
@@ -18,11 +20,23 @@ public class StealingSpreePower : SinPower
         bool fromHandDraw
     )
     {
-        if (card.Owner.Creature != Owner || card.Keywords.Contains(CardKeyword.Exhaust))
+        if (card.Owner.Creature != Owner || !card.Keywords.Contains(CardKeyword.Exhaust))
         {
             return;
         }
 
         await CardPileCmd.Draw(choiceContext, Amount, card.Owner);
+    }
+
+    public override async Task AfterSideTurnEnd(
+        PlayerChoiceContext choiceContext,
+        CombatSide side,
+        IEnumerable<Creature> participants
+    )
+    {
+        if (side == CombatSide.Player)
+        {
+            await PowerCmd.Remove(this);
+        }
     }
 }

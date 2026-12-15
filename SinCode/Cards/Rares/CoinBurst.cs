@@ -22,7 +22,9 @@ public class CoinBurst() : SinCard(1, CardType.Attack, CardRarity.Rare, TargetTy
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         var d = await CommonActions.CardAttack(this, cardPlay).Execute(choiceContext);
-        var amount = d.Results.SelectMany(l => l.Select(r => r.TotalDamage)).Sum();
+        var amount =
+            d.Results.SelectMany(l => l.Select(r => r.TotalDamage)).Sum()
+            * DynamicVars[TheftMultiplier].BaseValue;
         await PowerCmd.Apply<Theft>(choiceContext, Owner.Creature, amount, Owner.Creature, this);
     }
 

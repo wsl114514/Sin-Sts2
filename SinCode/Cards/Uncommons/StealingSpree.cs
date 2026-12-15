@@ -7,7 +7,7 @@ using Sin.SinCode.Powers;
 
 namespace Sin.SinCode.Cards.Uncommons;
 
-public class StealingSpree() : SinCard(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public class StealingSpree() : SinCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
         [new PowerVar<StealingSpreePower>(1)];
