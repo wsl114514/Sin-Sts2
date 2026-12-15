@@ -1,4 +1,5 @@
 using BaseLib.Utils;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Factories;
@@ -30,13 +31,25 @@ public class PassiveShift() : SinCard(1, CardType.Skill, CardRarity.Uncommon, Ta
 
         foreach (var card in cards)
         {
+            if (CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead)
+            {
+                break;
+            }
+            if (card.HasBeenRemovedFromState || card.Pile == null || !card.Pile.Type.IsCombatPile())
+            {
+                continue;
+            }
             if (card.Type is CardType.Curse or CardType.Status)
             {
+                if (!card.IsTransformable)
+                {
+                    continue;
+                }
                 var result = CardFactory.CreateRandomCardForTransform(
                     card,
                     ModelDb
                         .CardPool<SinCardPool>()
-                        .AllCards.Where(c => c.Rarity == CardRarity.Rare),
+                        .AllCards.Where(c => c.Rarity == CardRarity.Uncommon),
                     true,
                     RunState!.Rng.CombatCardGeneration
                 );

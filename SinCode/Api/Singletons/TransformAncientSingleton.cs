@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -13,9 +14,39 @@ public class TransformAncientSingleton() : HookedSingletonModel(hookType: HookTy
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         var card = cardPlay.Card;
-        if (!card.Keywords.Contains(SinKeywords.TransformAncient) || card.Type == CardType.Power)
+        if (
+            !cardPlay.IsLastInSeries
+            || !card.Keywords.Contains(SinKeywords.TransformAncient)
+            || card.Type == CardType.Power
+        )
         {
             return;
+        }
+
+        if (
+            CombatManager.Instance.IsOverOrEnding
+            || card.HasBeenRemovedFromState
+            || card.Pile == null
+            || !card.Pile.Type.IsCombatPile()
+            || !card.IsTransformable
+        )
+        {
+            return;
+        }
+
+        if (card.Pile.Type == PileType.Play)
+        {
+            await CardPileCmd.Add(card, PileType.Discard);
+            if (
+                CombatManager.Instance.IsOverOrEnding
+                || card.HasBeenRemovedFromState
+                || card.Pile == null
+                || !card.Pile.Type.IsCombatPile()
+                || !card.IsTransformable
+            )
+            {
+                return;
+            }
         }
 
         var upgradeAmount = card.CurrentUpgradeLevel;
@@ -36,14 +67,22 @@ public class TransformAncientSingleton() : HookedSingletonModel(hookType: HookTy
         CombatState!.AddCard(result, card.Owner);
         result.AddKeyword(SinKeywords.TransformAncient);
 
-        for (var i = 0; i < upgradeAmount; i++)
+        var targetUpgrades = Math.Min(
+            upgradeAmount,
+            Math.Max(0, result.MaxUpgradeLevel - result.CurrentUpgradeLevel)
+        );
+        for (var i = 0; i < targetUpgrades; i++)
         {
             result.UpgradeInternal();
         }
 
         result.EnergyCost.SetThisCombat(energy);
 
-        await CardCmd.Transform(card, result);
-        await CardPileCmd.Add(result, PileType.Discard);
+        var transformed = await CardCmd.Transform(card, result);
+        var finalCard = transformed?.cardAdded ?? result;
+        if (finalCard.Pile?.Type != PileType.Discard)
+        {
+            await CardPileCmd.Add(finalCard, PileType.Discard);
+        }
     }
 }

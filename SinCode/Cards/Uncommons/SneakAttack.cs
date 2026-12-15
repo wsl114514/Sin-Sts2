@@ -2,6 +2,7 @@ using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.ValueProps;
 using Sin.SinCode.Api;
 using Sin.SinCode.Api.Cards;
 
@@ -13,7 +14,7 @@ public class SneakAttack() : SinCard(0, CardType.Attack, CardRarity.Uncommon, Ta
     private const string MaxDamage = "MaxDamage";
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new(MinDamage, 1), new(MaxDamage, 6)];
+        [new DamageVar(MinDamage, 1, ValueProp.Move), new DamageVar(MaxDamage, 6, ValueProp.Move)];
     public override IEnumerable<CardKeyword> CanonicalKeywords =>
         [CardKeyword.Exhaust, SinKeywords.SneakAttackIsScaryHigh];
 

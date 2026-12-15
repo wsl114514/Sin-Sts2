@@ -18,7 +18,7 @@ public class CastBrickPower : SinPower, IHasSecondAmount, IAfterTransform
     protected override object InitInternalData() => new Data();
 
     private const string CardsLimit = "CardsLimit";
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new(CardsLimit, 4)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new(CardsLimit, 8)];
 
     private async Task AddCount()
     {
@@ -30,7 +30,7 @@ public class CastBrickPower : SinPower, IHasSecondAmount, IAfterTransform
         var data = GetInternalData<Data>();
         data.CardsCountExhaustedOrTransformed++;
         var value = DynamicVars[CardsLimit].BaseValue;
-        while (data.CardsCountExhaustedOrTransformed > value)
+        while (data.CardsCountExhaustedOrTransformed >= value)
         {
             data.CardsCountExhaustedOrTransformed -= value;
             await PlayerCmd.GainEnergy(Amount, player);
