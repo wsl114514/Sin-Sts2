@@ -8,10 +8,11 @@ using Sin.SinCode.Api.Cards;
 
 namespace Sin.SinCode.Cards.Uncommons;
 
-public class Feint() : SinCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+public class FeignedReturn()
+    : SinCard(2, CardType.Attack, CardRarity.Uncommon, TargetType.AllEnemies)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new DamageVar(10, ValueProp.Move), new CardsVar(2)];
+        [new DamageVar(13, ValueProp.Move), new CardsVar(1)];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
@@ -21,16 +22,21 @@ public class Feint() : SinCard(1, CardType.Attack, CardRarity.Uncommon, TargetTy
             SelectionScreenPrompt,
             choiceContext,
             PileType.Exhaust,
-            c => c.Type is CardType.Attack or CardType.Skill,
-            0,
-            DynamicVars.Cards.IntValue
+            count: DynamicVars.Cards.IntValue
         );
-        await CardPileCmd.Add(cards, PileType.Draw);
+        foreach (var card in cards)
+        {
+            await CardCmd.AutoPlay(choiceContext, card, null);
+            if (card.Pile is { Type: PileType.Discard or PileType.None })
+            {
+                continue;
+            }
+            await CardPileCmd.Add(card, PileType.Discard);
+        }
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(4);
         DynamicVars.Cards.UpgradeValueBy(1);
     }
 }

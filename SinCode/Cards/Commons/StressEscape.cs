@@ -11,7 +11,7 @@ namespace Sin.SinCode.Cards.Commons;
 public class StressEscape() : SinCard(0, CardType.Skill, CardRarity.Common, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        [new BlockVar(8, ValueProp.Move), new PowerVar<StressEscapePower>(1)];
+        [new BlockVar(9, ValueProp.Move), new PowerVar<StressEscapePower>(1)];
     public override bool GainsBlock => true;
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
