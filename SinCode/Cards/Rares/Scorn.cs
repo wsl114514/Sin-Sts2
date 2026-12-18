@@ -9,6 +9,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.CardPools;
 using MegaCrit.Sts2.Core.Models.Powers;
+using Sin.SinCode.Api;
 using Sin.SinCode.Api.Cards;
 
 namespace Sin.SinCode.Cards.Rares;
@@ -25,7 +26,7 @@ public class Scorn() : SinCard(0, CardType.Skill, CardRarity.Rare, TargetType.Se
             new PowerVar<StrengthPower>(1),
         ];
 
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [SinKeywords.Transform];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
